@@ -19,8 +19,21 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
 ## 4. Optimisation des Coûts (Délégation Gemini Web & Repomix)
 - Si une tâche nécessite un brainstorming exploratoire long, l'analyse simultanée d'une très grande partie du dépôt ou un débogage complexe risquant de consommer beaucoup de tokens API, propose-moi d'abord de générer un export via `npx repomix` pour que je puisse le soumettre gratuitement sur **Gemini Web** avant de revenir exécuter le plan ici en mode `Act`.
 
-## 5. Sécurité des fichiers & preuve d'exécution
-- **Intégrité absolue :** Ne jamais supprimer ni écraser un fichier existant sans lister explicitement les cibles et obtenir ton accord préalable.
-- **Migration documentaire :** Toujours copier et adapter les notes depuis les originaux du coffre (`Projects/App-Recettes/`), sans jamais réécrire de mémoire.
-- **Validation avant annonce :** N'annoncer une étape comme terminée qu'après vérification stricte (`git status`, vérification de la présence effective des fichiers sur le disque).
+## 5. Sécurité des fichiers, Git & Preuve d'exécution (Garde-fous stricts)
+- **Ordre d'initialisation impératif :** Tout générateur de projet (ex. `create-expo-app`) doit être exécuté dans un dossier strictement vide et faire l'objet d'un premier commit **avant** la création ou copie de `.clinerules`, `AGENTS.md`, `.gitignore` personnalisé ou `./docs/`.
+- **Zéro suppression silencieuse :** Ne jamais exécuter de commande de suppression (`Remove-Item`, `rm -rf`) ni écraser un fichier non visé par la demande sans lister explicitement les cibles et attendre mon accord.
+- **Gestion des conflits :** Si une commande échoue à cause de fichiers existants, s'arrêter immédiatement et proposer des options sans forcer l'écrasement.
+- **Migration de documentation :** Migrer ou adapter des notes existantes par copie des fichiers originaux, jamais par réécriture de mémoire.
+- **Installation des dépendances :** Toujours utiliser `npx expo install` (ou `npx @expo/agent-cli install` selon `AGENTS.md`) plutôt que `npm install` brut pour les packages de l'écosystème Expo / React Native.
+- **Identité Git :** Ne jamais inventer de `user.name` ou `user.email`. Vérifier la configuration globale existante (`git config user.name`) ou me demander quelle identité configurer.
+- **Preuve d'exécution :** Ne jamais annoncer une étape comme terminée sans avoir vérifié l'état réel sur le disque (`git status`, `git show --stat HEAD`, vérification que les fichiers générés existent et ne sont pas vides).
 
+## 6. Protocole de Mise à Jour Documentation (Obligatoire avant chaque Commit)
+À la fin de chaque étape accomplie, tu dois mettre à jour les notes de suivi dans `./docs/03 - Suivi & Développement/` (et leur miroir Obsidian si applicable selon `Paths.md`) **avant** de réaliser le `git commit` :
+1. **Avancement (`Backlog.md` & `Tâches réalisées.md`) :**
+   - Coche (`[x]`) les tâches terminées dans `Backlog.md`.
+   - Ajoute un résumé daté des fichiers créés/modifiés et de l'état de validation technique (ex. `npx tsc --noEmit` OK) dans `Tâches réalisées.md`.
+2. **Blocages, Optimisations & Évolutions (`Points d'attention & Évolutions.md`) :**
+   - Consigne systématiquement tout point bloquant rencontré, toute dette technique temporaire ou toute proposition d'évolution préférable identifiée pendant le développement.
+3. **Décisions d'architecture (`Journal de bord & Décisions.md`) :**
+   - Documente tout choix technique structurant effectué en cours de route (nouvelle librairie, ajustement de schéma).
