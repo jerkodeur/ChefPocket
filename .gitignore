@@ -1,0 +1,113 @@
+# ==========================================
+# 1. OUTILS IA & EXPORTS DE CONTEXTE
+# ==========================================
+repomix-output.*
+.cline/
+*.tmp
+
+# ==========================================
+# 2. SECRETS & VARIABLES D'ENVIRONNEMENT
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# 3. NODE.JS / REACT NATIVE / EXPO
+# ==========================================
+node_modules/
+.expo/
+.expo-shared/
+dist/
+build/
+web-build/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# 4. PYTHON (SCRIPTS & IA LOCALE)
+# ==========================================
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*\$py.class
+.pytest_cache/
+
+# ==========================================
+# 5. FICHIERS MULTIMÉDIAS LOURDS & LOGS
+# ==========================================
+# Autoriser les assets de l'application et de la documentation
+!assets/
+!docs/assets/
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.mp4
+*.mov
+*.raw
+*.cr2
+input/
+output/
+temp/
+*.log
+*.csv
+
+# ==========================================
+# 6. SYSTÈME & ÉDITEURS
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android

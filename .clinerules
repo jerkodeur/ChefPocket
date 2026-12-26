@@ -1,0 +1,20 @@
+# Directives Agent & Résolution des Chemins (Cline)
+
+## 1. Résolution obligatoire des Placeholders (`Paths.md`)
+Avant toute action, résous récursivement les variables `{{...}}` en lisant dans cet ordre :
+1. `./Paths.md` à la racine du projet (s'il existe, prioritaire).
+2. `C:/Users/jerom/OneDrive/Documents/MyObsidian/99_Dev_IA/Paths.md` (source unique de vérité système).
+
+## 2. Périmètre d'accès strict (Obsidian)
+- **Zone autorisée :** Lis uniquement les fichiers situés dans `{{OBSIDIAN_STANDARDS}}`, `{{OBSIDIAN_CONTEXT_IA}}` et le dossier local `./docs/`.
+- **Confidentialité :** Ne scanne jamais les dossiers parents au-dessus de `{{OBSIDIAN_DEV_ROOT}}`.
+
+## 3. Hiérarchie Documentaire & Règles d'Exécution
+- **Standards Globaux :** Applique systématiquement les règles de `{{OBSIDIAN_STANDARDS}}` (Repository Pattern, TypeScript strict sans `any`, standards Python).
+- **Spécifications Locales :** Lis `./docs/` avant de concevoir (`Plan`) ou coder (`Act`). En cas d'ambiguïté, pose des questions avant d'écrire du code.
+- **Zéro chemin en dur :** N'écris jamais de chemin absolu en dur dans le code ou les scripts ; résous toujours les variables de `Paths.md`.
+- **Gestion des Chemins & Notes :** Respecte impérativement `{{OBSIDIAN_CONTEXT_IA}}/Protocole_Gestion_Paths.md` pour tout nouveau chemin et `{{OBSIDIAN_STANDARDS}}/Conventions_Notes_Obsidian.md` dès que tu crées ou modifies une note Markdown.
+- **Conflits :** Les règles de `{{OBSIDIAN_STANDARDS}}` priment sur le code existant, sauf dérogation explicite dans `./docs/`.
+
+## 4. Optimisation des Coûts (Délégation Gemini Web & Repomix)
+- Si une tâche nécessite un brainstorming exploratoire long, l'analyse simultanée d'une très grande partie du dépôt ou un débogage complexe risquant de consommer beaucoup de tokens API, propose-moi d'abord de générer un export via `npx repomix` pour que je puisse le soumettre gratuitement sur **Gemini Web** avant de revenir exécuter le plan ici en mode `Act`.
