@@ -18,3 +18,9 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
 
 ## 4. Optimisation des Coûts (Délégation Gemini Web & Repomix)
 - Si une tâche nécessite un brainstorming exploratoire long, l'analyse simultanée d'une très grande partie du dépôt ou un débogage complexe risquant de consommer beaucoup de tokens API, propose-moi d'abord de générer un export via `npx repomix` pour que je puisse le soumettre gratuitement sur **Gemini Web** avant de revenir exécuter le plan ici en mode `Act`.
+
+## 5. Sécurité des fichiers & preuve d'exécution
+- **Intégrité absolue :** Ne jamais supprimer ni écraser un fichier existant sans lister explicitement les cibles et obtenir ton accord préalable.
+- **Migration documentaire :** Toujours copier et adapter les notes depuis les originaux du coffre (`Projects/App-Recettes/`), sans jamais réécrire de mémoire.
+- **Validation avant annonce :** N'annoncer une étape comme terminée qu'après vérification stricte (`git status`, vérification de la présence effective des fichiers sur le disque).
+
