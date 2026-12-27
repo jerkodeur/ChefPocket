@@ -154,7 +154,7 @@ export async function initializeDatabase(): Promise<void> {
     }
 
     const defaultMealTypes = [
-      ['Petit-déjeuner', 'petit-dejeuner'],
+      ['Petit-déjeuner', 'petit dejeuner'],
       ['Déjeuner', 'dejeuner'],
       ['Dîner', 'diner'],
       ['Encas / Goûter', 'encas / gouter'],

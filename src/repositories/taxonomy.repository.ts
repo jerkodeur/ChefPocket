@@ -62,6 +62,13 @@ export class TaxonomyRepository {
       const trimmed = name.trim();
       const normalized = normalizeText(trimmed);
 
+      if (!normalized) {
+        return fail({
+          code: 'VALIDATION_ERROR',
+          message: "Le nom de l'ingrédient ne peut pas être vide ou composé uniquement de caractères non supportés.",
+        });
+      }
+
       const existing = await db
         .select()
         .from(ingredients)
@@ -121,6 +128,13 @@ export class TaxonomyRepository {
     try {
       const trimmed = name.trim();
       const normalized = normalizeText(trimmed);
+
+      if (!normalized) {
+        return fail({
+          code: 'VALIDATION_ERROR',
+          message: "Le nom du matériel ne peut pas être vide ou composé uniquement de caractères non supportés.",
+        });
+      }
 
       const existing = await db
         .select()
@@ -182,6 +196,13 @@ export class TaxonomyRepository {
     try {
       const trimmed = name.trim();
       const normalized = normalizeText(trimmed);
+
+      if (!normalized) {
+        return fail({
+          code: 'VALIDATION_ERROR',
+          message: "Le nom de l'origine ne peut pas être vide ou composé uniquement de caractères non supportés.",
+        });
+      }
 
       const existing = await db
         .select()

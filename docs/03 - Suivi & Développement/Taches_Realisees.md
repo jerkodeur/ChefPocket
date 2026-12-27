@@ -65,3 +65,9 @@ status: actif
   - Implémentation du repository de minuteurs actifs (`active_timers`) en pur Drizzle ORM avec schéma aligné (`id`, `recipeId`, `stepId`, `label`, `durationSeconds`, `endsAt`, `isPaused`, `remainingSeconds`).
   - Méthodes CRUD typées retournant `Result<T, AppError>` : `listActive()`, `create(input)`, `updateStatus(input)` (pause/reprise/temps restant), `delete(id)`, `clearCompleted()`.
 - Validation : `npx tsc --noEmit` et `npx @expo/agent-cli typecheck` sans aucune erreur (0 erreur).
+
+### 6. Correctifs pré-merge (Instruction 1)
+- **`src/utils/normalize.ts` :** Préservation des ligatures `œ` -> `oe` et `æ` -> `ae` dans `normalizeText`.
+- **`src/db/client.ts` :** Alignement du seed `defaultMealTypes` avec la valeur normalisée `'petit dejeuner'`.
+- **`src/repositories/taxonomy.repository.ts` :** Validation stricte sur `getOrCreateIngredient`, `getOrCreateEquipment` et `getOrCreateOrigin` renvoyant `VALIDATION_ERROR` si le nom normalisé est vide.
+- Validation : `npx tsc --noEmit` validé avec succès (code 0).
