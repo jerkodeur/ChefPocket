@@ -15,6 +15,7 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
 - **Zéro chemin en dur :** N'écris jamais de chemin absolu en dur dans le code ou les scripts ; résous toujours les variables de `Paths.md`.
 - **Gestion des Chemins & Notes :** Respecte impérativement `{{OBSIDIAN_CONTEXT_IA}}/Protocole_Gestion_Paths.md` pour tout nouveau chemin et `{{OBSIDIAN_STANDARDS}}/Conventions_Notes_Obsidian.md` dès que tu crées ou modifies une note Markdown.
 - **Conflits :** Les règles de `{{OBSIDIAN_STANDARDS}}` priment sur le code existant, sauf dérogation explicite dans `./docs/`.
+- **Workflow Git :** Applique impérativement `{{OBSIDIAN_STANDARDS}}/Conventions_Git.md` (branche dédiée par feature, Conventional Commits, et **revue obligatoire en mode `Plan` avant tout merge dans `main`**).
 
 ## 4. Optimisation des Coûts (Délégation Gemini Web & Repomix)
 - Si une tâche nécessite un brainstorming exploratoire long, l'analyse simultanée d'une très grande partie du dépôt ou un débogage complexe risquant de consommer beaucoup de tokens API, propose-moi d'abord de générer un export via `npx repomix` pour que je puisse le soumettre gratuitement sur **Gemini Web** avant de revenir exécuter le plan ici en mode `Act`.
