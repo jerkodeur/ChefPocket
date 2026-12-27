@@ -16,9 +16,10 @@ status: actif
 
 ## 1. Points d'attention immédiats
 
-### Statut du fichier `src/repositories/taxonomy.repository.ts`
-- **Contexte :** Un début d'implémentation du repository de taxonomie existe sur l'espace de travail local (non stagé / non commité).
-- **Vigilance :** S'assurer de finaliser l'ensemble des méthodes requises (CRUD taxonomie, ingrédients, ustensiles) avec gestion des erreurs et validation stricte des types avant de commiter ce module.
+### Duplication des photos lors de la duplication de recette
+- **Contexte :** `recipeWriteRepository.duplicate()` duplique les enregistrements en base (`recipes`, `steps`, `recipe_images`, `recipe_ingredients`, liaisons).
+- **Dette technique identifiée :** Les fichiers photos physiques (`recipe_images.fileName`) ne sont pas encore dupliqués sur le système de fichiers (`expo-file-system`). Les deux recettes partagent temporairement les mêmes noms de fichiers.
+- **Action requise (Lot Médias / V1) :** Implémenter la copie physique du fichier image lors de la duplication pour que la suppression d'une recette n'impacte pas l'autre.
 
 ### Audit de sécurité npm
 - **Constat :** npm signale 7 vulnérabilités modérées (héritées des dépendances de dev ou transitive de tooling).

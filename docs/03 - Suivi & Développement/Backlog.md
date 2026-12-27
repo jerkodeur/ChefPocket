@@ -23,8 +23,8 @@ status: actif
 - [x] **LOT1-02** : Client SQLite Drizzle (`src/db/client.ts`) & initialisation au démarrage (`app/_layout.tsx`)
 - [x] **LOT1-03** : Installation & configuration `expo-crypto` pour les IDs
 - [x] **LOT1-04** : Types TypeScript stricts (`src/types/recipe.types.ts`) & utilitaire de normalisation (`src/utils/normalize.ts`)
-- [ ] **LOT1-05** : `taxonomy.repository.ts` (CRUD ingrédients, ustensiles, types de plats, origines)
-- [ ] **LOT1-06** : `recipe.repository.ts` (CRUD complet recettes et relations)
+- [x] **LOT1-05** : `taxonomy.repository.ts` (lecture référentiels, création/recherche ingrédients normalisés et matériel avec Drizzle & `Result<T, AppError>`)
+- [x] **LOT1-06** : `recipe.repository.ts` (`getById` complet avec relations, `list` trié, `delete`) & `recipeWrite.repository.ts` (`create`, `update`, `duplicate` transactionnels)
 - [ ] **LOT1-07** : `timer.repository.ts` (persistance des minuteurs)
 
 ---

@@ -48,3 +48,17 @@ status: actif
   - Types et DTO complets pour les recettes, ingrédients, taxonomies et minuteurs.
 - Création de `src/utils/normalize.ts` avec fonction `normalizeText()` (NFD, suppression diacritiques, insensible casse).
 - Validation : `npx tsc --noEmit` exécuté avec succès (code 0).
+
+### 5. Implémentation de la couche Repositories (Drizzle ORM & Monade Result)
+- **`src/repositories/recipe.repository.ts` :**
+  - `getById(id)` : récupération d'une recette avec jointures et relations parallèles complètes (`images`, `steps`, `ingredients`, `equipment`, `mealTypes`, `diets`).
+  - `list()` : liste simple ordonnée par date de mise à jour décroissante.
+  - `delete(id)` : suppression avec cascade SQLite.
+- **`src/repositories/recipeWrite.repository.ts` :**
+  - `create(input)` : insertion atomique en transaction Drizzle synchrone (`db.transaction((tx) => ...)`) de la recette et de toutes ses entités enfants / tables de liaison.
+  - `update(input)` : mise à jour sélective des champs de base et synchronisation transactionnelle des relations N-N.
+  - `duplicate(id)` : duplication intégrale d'une recette avec toutes ses métadonnées et relations.
+- **`src/repositories/taxonomy.repository.ts` :**
+  - Réécriture complète sans aucun SQL brut ni `any`.
+  - Utilisation exclusive de Drizzle (`db.select()`, `db.insert()`), normalisation systématique des libellés (`normalizeText`), et retour systématique de `Result<T, AppError>`.
+- Validation : `npx tsc --noEmit` et `npx @expo/agent-cli typecheck` sans aucune erreur (0 erreur).
