@@ -1,4 +1,4 @@
-import { eq, lte, or } from 'drizzle-orm';
+import { and, eq, lte, or } from 'drizzle-orm';
 import { db } from '../db/client';
 import { activeTimers } from '../db/schema';
 import {
@@ -47,7 +47,7 @@ export class TimerRepository {
     try {
       const remaining = input.remainingSeconds ?? input.durationSeconds;
       const isPaused = input.isPaused ?? false;
-      const endsAt = input.endsAt ?? (isPaused ? null : Date.now() + remaining * 1000);
+      const endsAt = isPaused ? null : (input.endsAt ?? Date.now() + remaining * 1000);
 
       const insertRes = await db
         .insert(activeTimers)
@@ -88,12 +88,14 @@ export class TimerRepository {
    */
   async updateStatus(input: UpdateTimerStatusInput): Promise<Result<boolean, AppError>> {
     try {
+      const endsAt = input.isPaused ? null : input.endsAt;
+
       const updateRes = await db
         .update(activeTimers)
         .set({
           isPaused: input.isPaused,
           remainingSeconds: input.remainingSeconds,
-          endsAt: input.endsAt,
+          endsAt,
         })
         .where(eq(activeTimers.id, input.id))
         .run();
@@ -143,7 +145,9 @@ export class TimerRepository {
   }
 
   /**
-   * Supprime tous les minuteurs terminés (temps restant <= 0 ou date de fin dépassée).
+   * Supprime tous les minuteurs terminés :
+   * - restant <= 0
+   * - ou minuteur actif non en pause dont l'échéance endsAt est passée
    */
   async clearCompleted(): Promise<Result<number, AppError>> {
     try {
@@ -153,7 +157,10 @@ export class TimerRepository {
         .where(
           or(
             lte(activeTimers.remainingSeconds, 0),
-            lte(activeTimers.endsAt, now)
+            and(
+              eq(activeTimers.isPaused, false),
+              lte(activeTimers.endsAt, now)
+            )
           )
         )
         .run();
