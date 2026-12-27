@@ -1,4 +1,4 @@
----
+﻿---
 tags:
   - architecture
   - bdd
@@ -28,3 +28,11 @@ status: actif
 ### DEC-03 : Ajout d'expo-crypto pour la génération d'identifiants
 - **Choix :** Installation et usage de `expo-crypto` pour les identifiants UUID et condensats.
 - **Raison :** Solution standard recommandée par l'écosystème Expo, pleinement supportée sur Expo Go et builds natifs.
+
+### DEC-04 : Initialisation bloquante de la DB au démarrage (Splash Screen)
+- **Choix :** Exécuter `initializeDatabase()` dans `app/_layout.tsx` et conditionner `SplashScreen.hideAsync()` à la fois sur le chargement des polices et la disponibilité de la base.
+- **Raison :** Éviter tout flash ou tentative de lecture/écriture asynchrone par les écrans enfants avant que les tables et référentiels ne soient créés.
+
+### DEC-05 : Monade Result<T, AppError> & Unités fermées
+- **Choix :** Standardiser la gestion d'erreur applicative sur le type `Result<T, AppError>` conforme au standard Repository Pattern, et verrouiller la liste des unités (`UNITS`) en const tuple TypeScript.
+- **Raison :** Zéro runtime exception non gérée, absence stricte de `any` et intégrité des données culinaires.

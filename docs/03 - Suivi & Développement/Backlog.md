@@ -19,13 +19,13 @@ status: actif
 
 ## 0. Avancement Technique - Lot 1 (Base de données & Repositories)
 
-- [x] **LOT1-01** : Schéma relationnel Drizzle ORM complet (`src/db/schema.ts`)
-- [x] **LOT1-02** : Client SQLite Drizzle (`src/db/client.ts`)
+- [x] **LOT1-01** : Schéma relationnel Drizzle ORM complet (`src/db/schema.ts`) avec clés primaires composites
+- [x] **LOT1-02** : Client SQLite Drizzle (`src/db/client.ts`) & initialisation au démarrage (`app/_layout.tsx`)
 - [x] **LOT1-03** : Installation & configuration `expo-crypto` pour les IDs
-- [ ] **LOT1-04** : `taxonomy.repository.ts` (CRUD ingrédients, ustensiles, types de plats, origines)
-- [ ] **LOT1-05** : `recipe.repository.ts` (CRUD complet recettes et relations)
-- [ ] **LOT1-06** : `timer.repository.ts` (persistance des minuteurs)
-- [ ] **LOT1-07** : Script de migration / seed des données par défaut
+- [x] **LOT1-04** : Types TypeScript stricts (`src/types/recipe.types.ts`) & utilitaire de normalisation (`src/utils/normalize.ts`)
+- [ ] **LOT1-05** : `taxonomy.repository.ts` (CRUD ingrédients, ustensiles, types de plats, origines)
+- [ ] **LOT1-06** : `recipe.repository.ts` (CRUD complet recettes et relations)
+- [ ] **LOT1-07** : `timer.repository.ts` (persistance des minuteurs)
 
 ---
 

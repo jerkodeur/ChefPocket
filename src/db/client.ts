@@ -139,6 +139,31 @@ export async function initializeDatabase(): Promise<void> {
       expoDb.runSync(`INSERT OR IGNORE INTO dish_types (name, name_normalized) VALUES (?, ?);`, [name, norm]);
     }
 
+    const defaultOrigins = [
+      ['Française', 'francaise'],
+      ['Italienne', 'italienne'],
+      ['Espagnole', 'espagnole'],
+      ['Asiatique', 'asiatique'],
+      ['Mexicaine', 'mexicaine'],
+      ['Orientale', 'orientale'],
+      ['Américaine', 'americaine'],
+      ['Autre', 'autre'],
+    ];
+    for (const [name, norm] of defaultOrigins) {
+      expoDb.runSync(`INSERT OR IGNORE INTO origins (name, name_normalized) VALUES (?, ?);`, [name, norm]);
+    }
+
+    const defaultMealTypes = [
+      ['Petit-déjeuner', 'petit-dejeuner'],
+      ['Déjeuner', 'dejeuner'],
+      ['Dîner', 'diner'],
+      ['Encas / Goûter', 'encas / gouter'],
+      ['Brunch', 'brunch'],
+    ];
+    for (const [name, norm] of defaultMealTypes) {
+      expoDb.runSync(`INSERT OR IGNORE INTO meal_types (name, name_normalized) VALUES (?, ?);`, [name, norm]);
+    }
+
     const defaultDiets = [
       ['Végétarien', 'vegetarien'],
       ['Vegan', 'vegan'],

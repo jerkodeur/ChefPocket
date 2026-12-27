@@ -1,4 +1,4 @@
----
+﻿---
 tags:
   - specs
   - workflow
@@ -33,4 +33,18 @@ status: actif
 - Installation d'`expo-crypto` via `npx @expo/agent-cli install expo-crypto`.
 - Déplacement de `sharp` de `dependencies` vers `devDependencies`.
 - Restauration de l'en-tête officiel dans `components/Themed.tsx` avec maintien de la correction de typage strict (`React.ComponentProps<typeof DefaultText>` / `DefaultView`).
+- Validation : `npx tsc --noEmit` exécuté avec succès (code 0).
+
+### 4. Clés primaires composites, initialisation DB & Types stricts
+- Ajout des clés primaires composites dans `src/db/schema.ts` sur les 3 tables de liaison N-N :
+  - `recipeEquipment` : `primaryKey({ columns: [table.recipeId, table.equipmentId] })`
+  - `recipeMealTypes` : `primaryKey({ columns: [table.recipeId, table.mealTypeId] })`
+  - `recipeDiets` : `primaryKey({ columns: [table.recipeId, table.dietId] })`
+- Initialisation de la base SQLite et préremplissage des référentiels (`origins` et `meal_types` ajoutés à `dish_types`, `diets` et `pantry`) dans `src/db/client.ts`.
+- Appel bloquant de `initializeDatabase()` au démarrage dans `app/_layout.tsx` avec blocage du splash screen jusqu'à la disponibilité effective de la base de données.
+- Création de `src/types/recipe.types.ts` :
+  - Monade `Result<T, AppError>` avec fonctions de convenance `ok()` et `fail()`.
+  - Type fermé `Unit` incluant `sachet`, `tranche` et `gousse`.
+  - Types et DTO complets pour les recettes, ingrédients, taxonomies et minuteurs.
+- Création de `src/utils/normalize.ts` avec fonction `normalizeText()` (NFD, suppression diacritiques, insensible casse).
 - Validation : `npx tsc --noEmit` exécuté avec succès (code 0).
