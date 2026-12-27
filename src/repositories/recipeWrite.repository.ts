@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import * as Crypto from 'expo-crypto';
 import { db } from '../db/client';
 import {
@@ -137,8 +137,8 @@ export class RecipeWriteRepository {
     try {
       const { id } = input;
 
-      db.transaction((tx) => {
-        const updateData: Record<string, unknown> = {};
+      const updateResult = db.transaction((tx) => {
+        const updateData: Partial<typeof recipes.$inferInsert> = {};
         if (input.title !== undefined) {
           updateData.title = input.title.trim();
           updateData.titleNormalized = normalizeText(input.title);
@@ -153,8 +153,15 @@ export class RecipeWriteRepository {
         if (input.notes !== undefined) updateData.notes = input.notes;
         if (input.sourceUrl !== undefined) updateData.sourceUrl = input.sourceUrl;
 
-        if (Object.keys(updateData).length > 0) {
-          tx.update(recipes).set(updateData).where(eq(recipes.id, id)).run();
+        // Mise à jour de la recette avec horodatage automatique de updatedAt
+        const updateRes = tx
+          .update(recipes)
+          .set({ ...updateData, updatedAt: sql`CURRENT_TIMESTAMP` })
+          .where(eq(recipes.id, id))
+          .run();
+
+        if (updateRes.changes === 0) {
+          return false;
         }
 
         if (input.images !== undefined) {
@@ -222,7 +229,16 @@ export class RecipeWriteRepository {
             tx.insert(recipeDiets).values({ recipeId: id, dietId: dtId }).run();
           }
         }
+
+        return true;
       });
+
+      if (!updateResult) {
+        return fail({
+          code: 'NOT_FOUND',
+          message: `Recette introuvable pour l'id ${id}`,
+        });
+      }
 
       return ok(true);
     } catch (error) {
