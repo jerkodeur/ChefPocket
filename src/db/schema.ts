@@ -136,11 +136,11 @@ export const recipeDiets = sqliteTable(
 
 export const activeTimers = sqliteTable('active_timers', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  stepId: integer('step_id').notNull().references(() => steps.id, { onDelete: 'cascade' }),
-  recipeTitle: text('recipe_title').notNull(),
-  instructionSummary: text('instruction_summary').notNull(),
+  recipeId: integer('recipe_id').references(() => recipes.id, { onDelete: 'cascade' }),
+  stepId: integer('step_id').references(() => steps.id, { onDelete: 'cascade' }),
+  label: text('label').notNull(),
   durationSeconds: integer('duration_seconds').notNull(),
+  endsAt: integer('ends_at'),
+  isPaused: integer('is_paused', { mode: 'boolean' }).notNull().default(false),
   remainingSeconds: integer('remaining_seconds').notNull(),
-  status: text('status', { enum: ['RUNNING', 'PAUSED', 'FINISHED'] }).notNull().default('RUNNING'),
-  targetTimestamp: integer('target_timestamp').notNull(),
 });

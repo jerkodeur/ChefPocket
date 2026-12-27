@@ -61,4 +61,7 @@ status: actif
 - **`src/repositories/taxonomy.repository.ts` :**
   - Réécriture complète sans aucun SQL brut ni `any`.
   - Utilisation exclusive de Drizzle (`db.select()`, `db.insert()`), normalisation systématique des libellés (`normalizeText`), et retour systématique de `Result<T, AppError>`.
+- **`src/repositories/timer.repository.ts` :**
+  - Implémentation du repository de minuteurs actifs (`active_timers`) en pur Drizzle ORM avec schéma aligné (`id`, `recipeId`, `stepId`, `label`, `durationSeconds`, `endsAt`, `isPaused`, `remainingSeconds`).
+  - Méthodes CRUD typées retournant `Result<T, AppError>` : `listActive()`, `create(input)`, `updateStatus(input)` (pause/reprise/temps restant), `delete(id)`, `clearCompleted()`.
 - Validation : `npx tsc --noEmit` et `npx @expo/agent-cli typecheck` sans aucune erreur (0 erreur).

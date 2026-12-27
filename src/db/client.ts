@@ -115,13 +115,13 @@ export async function initializeDatabase(): Promise<void> {
 
     CREATE TABLE IF NOT EXISTS active_timers (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      step_id INTEGER NOT NULL REFERENCES steps(id) ON DELETE CASCADE,
-      recipe_title TEXT NOT NULL,
-      instruction_summary TEXT NOT NULL,
+      recipe_id INTEGER REFERENCES recipes(id) ON DELETE CASCADE,
+      step_id INTEGER REFERENCES steps(id) ON DELETE CASCADE,
+      label TEXT NOT NULL,
       duration_seconds INTEGER NOT NULL,
-      remaining_seconds INTEGER NOT NULL,
-      status TEXT NOT NULL DEFAULT 'RUNNING',
-      target_timestamp INTEGER NOT NULL
+      ends_at INTEGER,
+      is_paused INTEGER NOT NULL DEFAULT 0,
+      remaining_seconds INTEGER NOT NULL
     );
   `);
 

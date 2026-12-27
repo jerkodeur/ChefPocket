@@ -202,3 +202,35 @@ export interface CreateRecipeInput {
 export interface UpdateRecipeInput extends Partial<CreateRecipeInput> {
   id: number;
 }
+
+// ==========================================
+// ENTITÉS & INPUTS MINUTEURS (COK-01)
+// ==========================================
+
+export interface ActiveTimer {
+  id: number;
+  recipeId: number | null;
+  stepId: number | null;
+  label: string;
+  durationSeconds: number;
+  endsAt: number | null;
+  isPaused: boolean;
+  remainingSeconds: number;
+}
+
+export interface CreateTimerInput {
+  recipeId?: number | null;
+  stepId?: number | null;
+  label: string;
+  durationSeconds: number;
+  endsAt?: number | null;
+  isPaused?: boolean;
+  remainingSeconds?: number;
+}
+
+export interface UpdateTimerStatusInput {
+  id: number;
+  isPaused: boolean;
+  remainingSeconds: number;
+  endsAt: number | null;
+}

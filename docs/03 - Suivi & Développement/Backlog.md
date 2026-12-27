@@ -25,7 +25,7 @@ status: actif
 - [x] **LOT1-04** : Types TypeScript stricts (`src/types/recipe.types.ts`) & utilitaire de normalisation (`src/utils/normalize.ts`)
 - [x] **LOT1-05** : `taxonomy.repository.ts` (lecture référentiels, création/recherche ingrédients normalisés et matériel avec Drizzle & `Result<T, AppError>`)
 - [x] **LOT1-06** : `recipe.repository.ts` (`getById` complet avec relations, `list` trié, `delete`) & `recipeWrite.repository.ts` (`create`, `update`, `duplicate` transactionnels)
-- [ ] **LOT1-07** : `timer.repository.ts` (persistance des minuteurs)
+- [x] **LOT1-07** : `timer.repository.ts` (persistance des minuteurs, CRUD, pause/reprise et nettoyage)
 
 ---
 
