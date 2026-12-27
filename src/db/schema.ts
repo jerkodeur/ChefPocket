@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, real } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, primaryKey } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 
 // ==========================================
@@ -97,20 +97,38 @@ export const recipeIngredients = sqliteTable('recipe_ingredients', {
   position: integer('position').notNull().default(0),
 });
 
-export const recipeEquipment = sqliteTable('recipe_equipment', {
-  recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
-  equipmentId: integer('equipment_id').notNull().references(() => equipment.id),
-});
+export const recipeEquipment = sqliteTable(
+  'recipe_equipment',
+  {
+    recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
+    equipmentId: integer('equipment_id').notNull().references(() => equipment.id),
+  },
+  (table) => [
+    primaryKey({ columns: [table.recipeId, table.equipmentId] }),
+  ]
+);
 
-export const recipeMealTypes = sqliteTable('recipe_meal_types', {
-  recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
-  mealTypeId: integer('meal_type_id').notNull().references(() => mealTypes.id),
-});
+export const recipeMealTypes = sqliteTable(
+  'recipe_meal_types',
+  {
+    recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
+    mealTypeId: integer('meal_type_id').notNull().references(() => mealTypes.id),
+  },
+  (table) => [
+    primaryKey({ columns: [table.recipeId, table.mealTypeId] }),
+  ]
+);
 
-export const recipeDiets = sqliteTable('recipe_diets', {
-  recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
-  dietId: integer('diet_id').notNull().references(() => diets.id),
-});
+export const recipeDiets = sqliteTable(
+  'recipe_diets',
+  {
+    recipeId: integer('recipe_id').notNull().references(() => recipes.id, { onDelete: 'cascade' }),
+    dietId: integer('diet_id').notNull().references(() => diets.id),
+  },
+  (table) => [
+    primaryKey({ columns: [table.recipeId, table.dietId] }),
+  ]
+);
 
 // ==========================================
 // 4. TABLE MINUTEURS PERSISTANTS (COK-01)
@@ -118,11 +136,11 @@ export const recipeDiets = sqliteTable('recipe_diets', {
 
 export const activeTimers = sqliteTable('active_timers', {
   id: integer('id').primaryKey({ autoIncrement: true }),
-  stepId: integer('step_id').notNull().references(() => steps.id, { onDelete: 'cascade' }),
-  recipeTitle: text('recipe_title').notNull(),
-  instructionSummary: text('instruction_summary').notNull(),
+  recipeId: integer('recipe_id').references(() => recipes.id, { onDelete: 'cascade' }),
+  stepId: integer('step_id').references(() => steps.id, { onDelete: 'cascade' }),
+  label: text('label').notNull(),
   durationSeconds: integer('duration_seconds').notNull(),
+  endsAt: integer('ends_at'),
+  isPaused: integer('is_paused', { mode: 'boolean' }).notNull().default(false),
   remainingSeconds: integer('remaining_seconds').notNull(),
-  status: text('status', { enum: ['RUNNING', 'PAUSED', 'FINISHED'] }).notNull().default('RUNNING'),
-  targetTimestamp: integer('target_timestamp').notNull(),
 });

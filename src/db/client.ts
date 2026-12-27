@@ -115,13 +115,13 @@ export async function initializeDatabase(): Promise<void> {
 
     CREATE TABLE IF NOT EXISTS active_timers (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      step_id INTEGER NOT NULL REFERENCES steps(id) ON DELETE CASCADE,
-      recipe_title TEXT NOT NULL,
-      instruction_summary TEXT NOT NULL,
+      recipe_id INTEGER REFERENCES recipes(id) ON DELETE CASCADE,
+      step_id INTEGER REFERENCES steps(id) ON DELETE CASCADE,
+      label TEXT NOT NULL,
       duration_seconds INTEGER NOT NULL,
-      remaining_seconds INTEGER NOT NULL,
-      status TEXT NOT NULL DEFAULT 'RUNNING',
-      target_timestamp INTEGER NOT NULL
+      ends_at INTEGER,
+      is_paused INTEGER NOT NULL DEFAULT 0,
+      remaining_seconds INTEGER NOT NULL
     );
   `);
 
@@ -137,6 +137,31 @@ export async function initializeDatabase(): Promise<void> {
     ];
     for (const [name, norm] of defaultDishTypes) {
       expoDb.runSync(`INSERT OR IGNORE INTO dish_types (name, name_normalized) VALUES (?, ?);`, [name, norm]);
+    }
+
+    const defaultOrigins = [
+      ['Française', 'francaise'],
+      ['Italienne', 'italienne'],
+      ['Espagnole', 'espagnole'],
+      ['Asiatique', 'asiatique'],
+      ['Mexicaine', 'mexicaine'],
+      ['Orientale', 'orientale'],
+      ['Américaine', 'americaine'],
+      ['Autre', 'autre'],
+    ];
+    for (const [name, norm] of defaultOrigins) {
+      expoDb.runSync(`INSERT OR IGNORE INTO origins (name, name_normalized) VALUES (?, ?);`, [name, norm]);
+    }
+
+    const defaultMealTypes = [
+      ['Petit-déjeuner', 'petit dejeuner'],
+      ['Déjeuner', 'dejeuner'],
+      ['Dîner', 'diner'],
+      ['Encas / Goûter', 'encas / gouter'],
+      ['Brunch', 'brunch'],
+    ];
+    for (const [name, norm] of defaultMealTypes) {
+      expoDb.runSync(`INSERT OR IGNORE INTO meal_types (name, name_normalized) VALUES (?, ?);`, [name, norm]);
     }
 
     const defaultDiets = [

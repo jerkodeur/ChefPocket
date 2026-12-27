@@ -15,6 +15,7 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
 - **Zéro chemin en dur :** N'écris jamais de chemin absolu en dur dans le code ou les scripts ; résous toujours les variables de `Paths.md`.
 - **Gestion des Chemins & Notes :** Respecte impérativement `{{OBSIDIAN_CONTEXT_IA}}/Protocole_Gestion_Paths.md` pour tout nouveau chemin et `{{OBSIDIAN_STANDARDS}}/Conventions_Notes_Obsidian.md` dès que tu crées ou modifies une note Markdown.
 - **Conflits :** Les règles de `{{OBSIDIAN_STANDARDS}}` priment sur le code existant, sauf dérogation explicite dans `./docs/`.
+- **Workflow Git :** Applique impérativement `{{OBSIDIAN_STANDARDS}}/Conventions_Git.md` (branche dédiée par feature, Conventional Commits, et **revue obligatoire en mode `Plan` avant tout merge dans `main`**).
 
 ## 4. Optimisation des Coûts (Délégation Gemini Web & Repomix)
 - Si une tâche nécessite un brainstorming exploratoire long, l'analyse simultanée d'une très grande partie du dépôt ou un débogage complexe risquant de consommer beaucoup de tokens API, propose-moi d'abord de générer un export via `npx repomix` pour que je puisse le soumettre gratuitement sur **Gemini Web** avant de revenir exécuter le plan ici en mode `Act`.
@@ -22,11 +23,14 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
 ## 5. Sécurité des fichiers, Git & Preuve d'exécution (Garde-fous stricts)
 - **Ordre d'initialisation impératif :** Tout générateur de projet (ex. `create-expo-app`) doit être exécuté dans un dossier strictement vide et faire l'objet d'un premier commit **avant** la création ou copie de `.clinerules`, `AGENTS.md`, `.gitignore` personnalisé ou `./docs/`.
 - **Zéro suppression silencieuse :** Ne jamais exécuter de commande de suppression (`Remove-Item`, `rm -rf`) ni écraser un fichier non visé par la demande sans lister explicitement les cibles et attendre mon accord.
+- **Taille des modifications :** Ne génère jamais de bloc d'édition dépassant 4 500 caractères en un seul appel ; découpe les gros fichiers en modules plus petits et cible uniquement les blocs nécessaires (`old_text` / `new_text`).
+- **Coupe-circuit anti-boucle :** Si un appel d'outil échoue deux fois de suite pour la même raison, arrête-toi immédiatement et explique-moi le blocage au lieu de réessayer en boucle.
 - **Gestion des conflits :** Si une commande échoue à cause de fichiers existants, s'arrêter immédiatement et proposer des options sans forcer l'écrasement.
 - **Migration de documentation :** Migrer ou adapter des notes existantes par copie des fichiers originaux, jamais par réécriture de mémoire.
 - **Installation des dépendances :** Toujours utiliser `npx expo install` (ou `npx @expo/agent-cli install` selon `AGENTS.md`) plutôt que `npm install` brut pour les packages de l'écosystème Expo / React Native.
 - **Identité Git :** Ne jamais inventer de `user.name` ou `user.email`. Vérifier la configuration globale existante (`git config user.name`) ou me demander quelle identité configurer.
 - **Preuve d'exécution :** Ne jamais annoncer une étape comme terminée sans avoir vérifié l'état réel sur le disque (`git status`, `git show --stat HEAD`, vérification que les fichiers générés existent et ne sont pas vides).
+- **Branches Git dédiées :** Interdiction stricte de coder directement sur `main`. Avant toute implémentation ou modification, crée et bascule sur une branche dédiée (`feat/<nom>`, `fix/<nom>`, `chore/<nom>`) conformément à `{{OBSIDIAN_STANDARDS}}/Conventions_Git.md`.
 
 ## 6. Protocole de Mise à Jour Documentation (Obligatoire avant chaque Commit)
 À la fin de chaque étape accomplie, tu dois mettre à jour les notes de suivi dans `./docs/03 - Suivi & Développement/` (et leur miroir Obsidian si applicable selon `Paths.md`) **avant** de réaliser le `git commit` :
@@ -37,3 +41,11 @@ Avant toute action, résous récursivement les variables `{{...}}` en lisant dan
    - Consigne systématiquement tout point bloquant rencontré, toute dette technique temporaire ou toute proposition d'évolution préférable identifiée pendant le développement.
 3. **Décisions d'architecture (`Journal de bord & Décisions.md`) :**
    - Documente tout choix technique structurant effectué en cours de route (nouvelle librairie, ajustement de schéma).
+
+## 7. Protocole de Passation Plan ➔ Act (Anti-boucle & Optimisation)
+Lorsque tu es en mode **`Plan`**, ne te contente pas d'un résumé général : termine systématiquement ta réponse en rédigeant **la liste numérotée des instructions exactes (micro-prompts)** que je devrai te donner une par une une fois passé en mode **`Act`**.
+- **Découpage atomique :** Chaque micro-instruction doit correspondre à un lot restreint et cohérent (1 à 3 fichiers maximum, ou 1 couche architecturale à la fois) afin que chaque édition reste bien en dessous de 4 500 caractères.
+- **Format de chaque micro-instruction :**
+  1. Fichiers précis à créer ou modifier (`old_text` / `new_text`).
+  2. Contraintes techniques strictes (types, pas de `any`, pas de suppression).
+  3. Point d'arrêt obligatoire : vérification (`npx tsc --noEmit`), mise à jour de `./docs/03 - Suivi & Développement/`, `git commit` sur la branche dédiée, puis **arrêt immédiat** en attendant mon feu vert pour l'instruction suivante.
