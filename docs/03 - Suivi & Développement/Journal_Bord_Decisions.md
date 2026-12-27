@@ -36,3 +36,7 @@ status: actif
 ### DEC-05 : Monade Result<T, AppError> & Unités fermées
 - **Choix :** Standardiser la gestion d'erreur applicative sur le type `Result<T, AppError>` conforme au standard Repository Pattern, et verrouiller la liste des unités (`UNITS`) en const tuple TypeScript.
 - **Raison :** Zéro runtime exception non gérée, absence stricte de `any` et intégrité des données culinaires.
+
+### DEC-06 : Schéma et persistance de la table active_timers
+- **Choix :** Alignement du schéma `active_timers` (`id`, `recipeId`, `stepId`, `label`, `durationSeconds`, `endsAt`, `isPaused`, `remainingSeconds`).
+- **Raison :** Stocker le timestamp précalculé de fin (`endsAt`) permet de recalculer instantanément le temps restant après un redémarrage de l'application ou mise en arrière-plan sans dépendre d'un timer JavaScript continu. En pause, `endsAt` est conservé à `null`.
